@@ -1,0 +1,21 @@
+# Scientific computing and data manipulation
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+
+# Machine learning and model serialization
+scikit-learn==1.10.0
+joblib==1.6.0
+
+# Data visualization
+matplotlib==3.11.2
+
+# Interactive environment (Jupyter)
+jupyterlab==4.7.0
+notebook==7.7.0
+ipykernel==7.4.0
+
+# Optional packages (useful for specific ISLR/ISLP chapters)
+# statsmodels
+# seaborn
+# ISLP
