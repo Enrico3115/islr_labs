@@ -14,7 +14,9 @@ islr_labs/
 ├── models/             # Trained models and saved artifacts (.joblib)
 ├── notebooks/          # Jupyter notebooks with lab and exercise solutions
 │   └── lab01.ipynb
-├── src/                # Reusable Python helper modules and functions
+├── src/                # Reusable Python helper library
+│   ├── __init__.py
+│   └── download_data.py
 ├── .gitignore          # Files and directories excluded from version control
 ├── README.md           # Project documentation
 └── requirements.txt    # Python environment dependencies
@@ -63,7 +65,26 @@ pip install -r requirements.txt
 
 ### 4. Download the datasets
 
-The official book datasets are available on the ISLR website ([statlearning.com/resources-python](https://www.statlearning.com/resources-python)). Place the downloaded files in the `data/` directory.
+You can automatically fetch the official ZIP archive from [statlearning.com/resources-python](https://www.statlearning.com/resources-python) and extract all `.csv` files directly into the `data/` directory using the helper function in `src`:
+
+**From Python (script or notebook):**
+```python
+from src import download_islr_datasets
+
+download_islr_datasets()
+```
+
+**From the terminal:**
+```bash
+python -c "from src import download_islr_datasets; download_islr_datasets()"
+```
+
+Or run the module directly:
+```bash
+python -m src.download_data
+```
+
+> By default, `download_islr_datasets()` extracts all `.csv` files into `data/` (ignoring macOS metadata files and nested archive folders). Pass `csv_only=False` (or `--include-non-csv` on the CLI) if you also want non-CSV files included in the archive (such as `Auto.data`).
 
 ### 5. Launch Jupyter
 
